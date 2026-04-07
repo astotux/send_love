@@ -276,12 +276,12 @@
             animation: shake 350ms ease;
         }
         @keyframes shake {
-            0% { transform: translate(-50%, -50%); }
-            20% { transform: translate(calc(-50% - 6px), -50%); }
-            40% { transform: translate(calc(-50% + 6px), -50%); }
-            60% { transform: translate(calc(-50% - 4px), -50%); }
-            80% { transform: translate(calc(-50% + 4px), -50%); }
-            100% { transform: translate(-50%, -50%); }
+            0% { transform: translate(0%, 0%); }
+            20% { transform: translate(calc(0% - 6px), 0%); }
+            40% { transform: translate(calc(0% + 6px), 0%); }
+            60% { transform: translate(calc(0% - 4px), 0%); }
+            80% { transform: translate(calc(0% + 4px), 0%); }
+            100% { transform: translate(0%, 0%); }
         }
 
         /* --- ТАПАЛКА --- */
@@ -641,7 +641,7 @@
             swipeIcon.textContent = '✨';
             // чуть-чуть фейерверк сердечек
             for (let i = 0; i < 18; i++) {
-                finalBoomHearts();
+                finalBoomHearts({ count: 7, radiusMax: 90, radiusMin: 10, lifeMs: 1550, delayMax: 220 });
                 break;
             }
             setTimeout(() => {
@@ -771,22 +771,7 @@
         function showFinal() {
             const text = compliments[Math.floor(Math.random() * compliments.length)];
             document.getElementById('compliment').innerText = text;
-            
-            // Немного конфетти
-            for(let i=0; i<18; i++) {
-                createConfetti();
-            }
             runFinale();
-        }
-
-        function createConfetti() {
-            const c = document.createElement('div');
-            c.className = 'confetti';
-            c.style.left = Math.random() * 100 + 'vw';
-            c.style.backgroundColor = ['#ff4d6d', '#ff85a1', '#ffb3c1'][Math.floor(Math.random()*3)];
-            c.style.animationDuration = (Math.random() * 2 + 2) + 's';
-            document.body.appendChild(c);
-            setTimeout(() => c.remove(), 3000);
         }
 
         // --- Фоновая анимация сердечек ---
@@ -893,44 +878,14 @@
             }, 1100);
         }
 
-        function rainHearts(amount = 80, baseDurationSec = 2.1) {
-            for (let i = 0; i < amount; i++) {
-                const h = document.createElement('div');
-                h.className = 'rain-heart';
-                h.textContent = bgEmojis[Math.floor(Math.random() * bgEmojis.length)];
-
-                const rx = (Math.random() * 100).toFixed(2) + 'vw';
-                const rdrift = (Math.random() * 30 - 15).toFixed(2) + 'vw';
-                const rs = (Math.random() * 0.9 + 0.55).toFixed(2);
-                const rr = (Math.random() * 120 - 60).toFixed(1) + 'deg';
-                const size = Math.floor(Math.random() * 22 + 16);
-                const dur = Math.random() * 1.2 + baseDurationSec;
-                const delay = Math.random() * 260;
-
-                h.style.setProperty('--rx', rx);
-                h.style.setProperty('--rdrift', rdrift);
-                h.style.setProperty('--rs', rs);
-                h.style.setProperty('--rr', rr);
-                h.style.fontSize = size + 'px';
-                h.style.animationDuration = dur + 's';
-                h.style.animationDelay = delay + 'ms';
-
-                document.body.appendChild(h);
-                setTimeout(() => h.remove(), (dur * 1000) + delay + 200);
-            }
-        }
-
         function runFinale() {
             // вспышка + волна
             finaleFlashAndRipple();
 
             // многослойный "бум" (с ударами)
-            finalBoomHearts({ count: 80, radiusMax: 340, radiusMin: 26, lifeMs: 1450, delayMax: 140 });
-            setTimeout(() => finalBoomHearts({ count: 50, radiusMax: 220, radiusMin: 20, lifeMs: 1150, delayMax: 120 }), 170);
-            setTimeout(() => finalBoomHearts({ count: 40, radiusMax: 420, radiusMin: 90, lifeMs: 1550, delayMax: 220 }), 340);
-
-            // дождь сердечек сверху
-            setTimeout(() => rainHearts(55, 2.0), 260);
+            finalBoomHearts({ count: 15, radiusMax: 200, radiusMin: 26, lifeMs: 1450, delayMax: 140 });
+            setTimeout(() => finalBoomHearts({ count: 10, radiusMax: 110, radiusMin: 20, lifeMs: 1150, delayMax: 120 }), 700);
+            setTimeout(() => finalBoomHearts({ count: 10, radiusMax: 90, radiusMin: 10, lifeMs: 1550, delayMax: 220 }), 1200);
         }
 
         // запуск фона
